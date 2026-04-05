@@ -8,6 +8,7 @@ const PORT = 5000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.static(__dirname));
 
 // Main Route to Handle Contact Form Submissions
 app.post('/api/contact', (req, res) => {

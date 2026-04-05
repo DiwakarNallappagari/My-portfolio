@@ -167,8 +167,126 @@ document.addEventListener('DOMContentLoaded', () => {
     initFormValidation();
     initParticles();
     initBubbles();
+    initProjectModal();
     
 }); // End DOMContentLoaded
+
+// --- Project Details Modal Logic ---
+function initProjectModal() {
+    const modal = document.getElementById('projectModal');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.getElementById('closeModal');
+    const detailBtns = document.querySelectorAll('.view-details-btn');
+
+    const projectsData = {
+        '1': {
+            title: 'DevInsight AI',
+            description: 'AI-powered platform to evaluate code quality, detecting bugs automatically to improve analysis efficiency.',
+            tech: ['React', 'Node.js', 'AI Services', 'Tailwind'],
+            features: [
+                'Automated Bug Detection',
+                'Code Quality Scoring',
+                'Performance Insights',
+                'Multi-language Support'
+            ],
+            github: 'https://github.com/DiwakarNallappagari/DevInsight-AI',
+            live: 'https://dev-insight-ai-five.vercel.app'
+        },
+        '2': {
+            title: 'AI Resume Analyzer',
+            description: 'NLP-driven system leveraging semantic processing techniques to match resumes with job descriptions.',
+            tech: ['Python', 'NLP', 'React', 'Flask'],
+            features: [
+                'Semantic Matching',
+                'Real-time Score Analysis',
+                'Skill Gap Identification',
+                'PDF/Docx Parsing'
+            ],
+            github: 'https://github.com/DiwakarNallappagari/Ai-resume-analyzer'
+        },
+        '3': {
+            title: 'Interview Platform',
+            description: 'Real-time interview platform with WebRTC for video, Socket.io for synchronization, and a shared coding environment.',
+            tech: ['WebRTC', 'Socket.io', 'MERN Stack', 'Monaco Editor'],
+            features: [
+                'High-quality Video/Audio',
+                'Real-time Collaborative Code Editor',
+                'Interactive Whiteboard',
+                'Interview Recording'
+            ],
+            github: 'https://github.com/DiwakarNallappagari/Interview-platform',
+            live: 'https://interview-platform-delta-gilt.vercel.app'
+        },
+        '4': {
+            title: 'Finance Dashboard',
+            description: 'A comprehensive financial management dashboard designed for modern entrepreneurs and businesses.',
+            tech: ['React', 'Tailwind CSS', 'Recharts', 'Framer Motion'],
+            features: [
+                'Interactive Data Visualization',
+                'Transaction Tracking',
+                'RBAC (Role Based Access Control)',
+                'Business Insights & Projections'
+            ],
+            github: 'https://github.com/DiwakarNallappagari/Finance-Dashboard',
+            live: 'https://finance-dashboard-three-gilt.vercel.app/'
+        },
+        '5': {
+            title: 'Golf Charity Platform',
+            description: 'A full-stack MERN application for managing golf charity subscriptions, performance tracking, and reward engines.',
+            tech: ['MongoDB', 'Express', 'React', 'Node.js'],
+            features: [
+                'Performance Tracking Dashboard',
+                'Subscription-based Rewards',
+                'Charity Contribution Engine',
+                'Secure Authentication & Payments'
+            ],
+            github: 'https://github.com/DiwakarNallappagari/Golf-Charity-Subscription-Platform',
+            live: 'https://golf-charity-subscription-platform-mu.vercel.app'
+        }
+    };
+
+    detailBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const projectId = btn.getAttribute('data-project');
+            const project = projectsData[projectId];
+
+            if (project) {
+                modalBody.innerHTML = `
+                    <h2 class="neon-text">${project.title}</h2>
+                    <p style="margin: 1.5rem 0; font-size: 1.1rem; color: var(--text-secondary);">${project.description}</p>
+                    
+                    <div class="modal-tech" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem;">
+                        ${project.tech.map(t => `<span style="background: rgba(0, 243, 255, 0.1); color: var(--primary-color); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600; border: 1px solid rgba(0, 243, 255, 0.2);">${t}</span>`).join('')}
+                    </div>
+
+                    <h3 style="margin-bottom: 1rem;">Key Features</h3>
+                    <ul style="margin-bottom: 2rem; list-style: none;">
+                        ${project.features.map(f => `<li style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.8rem;"><i class="fas fa-check-circle" style="color: var(--primary-color);"></i> ${f}</li>`).join('')}
+                    </div>
+
+                    <div class="modal-links" style="display: flex; gap: 1.5rem; margin-top: 2rem;">
+                        ${project.github ? `<a href="${project.github}" target="_blank" class="btn btn-outline ripple" style="padding: 0.6rem 1.5rem;"><i class="fab fa-github"></i> Source Code</a>` : ''}
+                        ${project.live ? `<a href="${project.live}" target="_blank" class="btn btn-primary ripple" style="padding: 0.6rem 1.5rem;"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : ''}
+                    </div>
+                `;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+        });
+    });
+
+    closeModal.addEventListener('click', () => {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+}
 
 // --- Navbar & Scroll Logic ---
 function initNavbarLogic() {
