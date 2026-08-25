@@ -227,21 +227,19 @@ function initProjectModal() {
                 'RBAC (Role Based Access Control)',
                 'Business Insights & Projections'
             ],
-            github: 'https://github.com/DiwakarNallappagari/Finance-Dashboard',
-            live: 'https://finance-dashboard-three-gilt.vercel.app/'
+            github: 'https://github.com/DiwakarNallappagari/Finance-Dashboard'
         },
         '5': {
-            title: 'Golf Charity Platform',
-            description: 'A full-stack MERN application for managing golf charity subscriptions, performance tracking, and reward engines.',
-            tech: ['MongoDB', 'Express', 'React', 'Node.js'],
+            title: 'AI Research Assistant',
+            description: 'A production-grade Retrieval-Augmented Generation (RAG) platform enabling natural language interaction with PDF documents.',
+            tech: ['Python', 'LangChain', 'FAISS', 'Groq (Llama 3.3 70B)', 'Hugging Face', 'Streamlit', 'PyPDF'],
             features: [
-                'Performance Tracking Dashboard',
-                'Subscription-based Rewards',
-                'Charity Contribution Engine',
-                'Secure Authentication & Payments'
+                'Developed a production-grade Retrieval-Augmented Generation (RAG) application enabling natural language interaction with PDF documents using LangChain, FAISS, and Groq\'s Llama 3.3 70B.',
+                'Designed an end-to-end document intelligence pipeline including PDF ingestion, recursive text chunking, semantic embeddings, vector indexing, similarity search, prompt engineering, and real-time streaming responses with page-level citations.',
+                'Implemented advanced features including document summarization, semantic search, metadata extraction, lexical search, confidence scoring, and configurable retrieval parameters, improving answer accuracy and reducing hallucinations.'
             ],
-            github: 'https://github.com/DiwakarNallappagari/Golf-Charity-Subscription-Platform',
-            live: 'https://golf-charity-subscription-platform-mu.vercel.app'
+            github: 'https://github.com/DiwakarNallappagari/AI-Research-Assistant',
+            live: 'https://ai-research-assistant-ytfyeu2pbvjfe7buxld27c.streamlit.app/'
         }
     };
 
